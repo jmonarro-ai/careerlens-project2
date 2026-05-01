@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareerLens | AI Job Market Intelligence</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #141b2f;
+      --panel-2: #19233a;
+      --text: #eef4ff;
+      --muted: #aebbd0;
+      --blue: #58a6ff;
+      --green: #59d98e;
+      --gold: #f2c94c;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(88, 166, 255, 0.16), transparent 34rem),
+        linear-gradient(135deg, #0b1020 0%, #10192b 48%, #111827 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), #7c5cff);
+      box-shadow: 0 14px 36px rgba(88, 166, 255, 0.28);
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .button.primary {
+      border-color: transparent;
+      background: var(--blue);
+      color: #071120;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
+      gap: clamp(28px, 6vw, 72px);
+      align-items: center;
+      min-height: calc(100vh - 150px);
+      padding-bottom: 40px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      max-width: 760px;
+      font-size: clamp(3.3rem, 8vw, 7.25rem);
+      line-height: 0.91;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 680px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 720px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .product {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+    }
+
+    .window {
+      display: flex;
+      gap: 7px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .dot:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .dot:nth-child(3) {
+      background: var(--green);
+    }
+
+    .dashboard {
+      padding: 18px;
+    }
+
+    .query {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini {
+      min-height: 96px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line);
+    }
+
+    .mini b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .mini strong {
+      font-size: 1.35rem;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 102px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+
+    main section {
+      padding: 42px 0 0;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      letter-spacing: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      min-height: 170px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      header,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .stats,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .actions,
+      nav {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .bar {
+        grid-template-columns: 78px 1fr 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">CL</div>
+        <span>CareerLens</span>
+      </div>
+      <nav aria-label="Project links">
+        <a class="button" href="./CareerLens_Project2_Deck.pptx">Project Deck</a>
+        <a class="button" href="./CareerLens_Alex_Mane_Resume_Demo.pdf">Resume Demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="CareerLens overview">
+        <div>
+          <h1>CareerLens</h1>
+          <p class="lede">
+            An AI-powered job market intelligence application that turns resumes, labor data,
+            skill trends, and occupation research into personalized career guidance.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="./CareerLens_Project2_Deck.pptx">View the Presentation</a>
+            <a class="button" href="./README.md">Read the Project Notes</a>
+          </div>
+          <div class="stats" aria-label="Project highlights">
+            <div class="stat">
+              <strong>6</strong>
+              <span>specialized roadmap agents</span>
+            </div>
+            <div class="stat">
+              <strong>4</strong>
+              <span>labor market data sources</span>
+            </div>
+            <div class="stat">
+              <strong>2</strong>
+              <span>Project 2 feature additions</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="product" aria-label="CareerLens app preview">
+          <div class="window" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="dashboard">
+            <div class="query">Resume uploaded: Alex_Mane_Resume_Demo.pdf</div>
+            <div class="kpis">
+              <div class="mini">
+                <b>Target Role</b>
+                <strong>Data Analyst</strong>
+              </div>
+              <div class="mini">
+                <b>Skill Match</b>
+                <strong>78%</strong>
+              </div>
+            </div>
+            <div class="bars">
+              <div class="bar">
+                <span>SQL</span>
+                <span class="track"><span class="fill" style="width: 86%"></span></span>
+                <span>86</span>
+              </div>
+              <div class="bar">
+                <span>Python</span>
+                <span class="track"><span class="fill" style="width: 68%"></span></span>
+                <span>68</span>
+              </div>
+              <div class="bar">
+                <span>Tableau</span>
+                <span class="track"><span class="fill" style="width: 54%"></span></span>
+                <span>54</span>
+              </div>
+              <div class="bar">
+                <span>Statistics</span>
+                <span class="track"><span class="fill" style="width: 72%"></span></span>
+                <span>72</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section aria-label="Application modules">
+        <h2>What the App Does</h2>
+        <div class="grid">
+          <article class="feature">
+            <h3>Role Intelligence</h3>
+            <p>Explores occupations with salary ranges, growth outlook, skills, and trend signals.</p>
+          </article>
+          <article class="feature">
+            <h3>Resume Analysis</h3>
+            <p>Extracts skills from a PDF resume and compares them against target career paths.</p>
+          </article>
+          <article class="feature">
+            <h3>Career Roadmap</h3>
+            <p>Uses a multi-agent pipeline to synthesize a personalized learning and action plan.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      CIS-438 Agentic AI Application | Simon Business School | University of Rochester
+    </footer>
+  </div>
+</body>
+</html>

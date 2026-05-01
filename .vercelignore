@@ -1,0 +1,10 @@
+.env
+.env.*
+.git
+.vercel
+.vercel-deploy-temp
+__pycache__
+*.pyc
+*.pyo
+venv
+.venv

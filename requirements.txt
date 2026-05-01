@@ -1,0 +1,31 @@
+# CareerLens — Python dependencies
+# Project 1 + Project 2 (CIS-438, Simon Business School)
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# On JupyterHub server:
+#   pip install -r requirements.txt --break-system-packages
+
+# ── Core app framework ─────────────────────────────────────
+streamlit>=1.32.0
+
+# ── Anthropic Claude API ───────────────────────────────────
+anthropic>=0.25.0
+
+# ── Data & charting ────────────────────────────────────────
+pandas>=2.0.0
+plotly>=5.18.0
+
+# ── Google Trends ──────────────────────────────────────────
+pytrends>=4.9.2
+
+# ── HTTP requests (BLS API) ────────────────────────────────
+requests>=2.31.0
+
+# ── Environment variable loading ───────────────────────────
+python-dotenv>=1.0.0
+
+# ── PDF parsing (Project 2 — Resume Analyzer) ─────────────
+# pypdf is the modern successor to PyPDF2
+pypdf>=4.0.0
